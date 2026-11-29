@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Developer Lock</string>
+    <string name="service_description">Protects Developer Options and ADB settings behind a secure passcode.</string>
+</resources>

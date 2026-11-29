@@ -1,0 +1,11 @@
+[
+  {
+    "sync_key": "POCO M2 Pro|http://192.168.1.74:8080",
+    "device": "POCO M2 Pro",
+    "local_url": "http://192.168.1.74:8080",
+    "wan_url": "https://floppy-pants-enter.loca.lt",
+    "unlock_ip": "122.161.72.121",
+    "pin": "3560",
+    "ts": 1795987537704
+  }
+]

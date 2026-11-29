@@ -1,0 +1,1767 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_dark"
+    android:padding="10dp">
+
+    <!-- Top App Title & Status Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="ADB Commander Pro"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/accent_blue" />
+
+        <TextView
+            android:id="@+id/tv_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DISCONNECTED"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="@color/accent_red"
+            android:background="@drawable/edit_text_bg"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp" />
+    </LinearLayout>
+
+    <!-- Connection Box Card -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/card_bg"
+        android:padding="8dp"
+        android:layout_marginBottom="6dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <EditText
+                android:id="@+id/et_ip"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="2"
+                android:hint="Target IP (e.g. 192.168.1.74)"
+                android:textColorHint="@color/text_secondary"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:background="@drawable/edit_text_bg"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:singleLine="true" />
+
+            <View android:layout_width="4dp" android:layout_height="1dp" />
+
+            <EditText
+                android:id="@+id/et_port"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="0.8"
+                android:text="5555"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:background="@drawable/edit_text_bg"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:singleLine="true"
+                android:inputType="number" />
+
+            <View android:layout_width="4dp" android:layout_height="1dp" />
+
+            <Button
+                android:id="@+id/btn_connect"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="CONNECT"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#ffffff"
+                android:background="@drawable/btn_green_selector" />
+
+            <View android:layout_width="4dp" android:layout_height="1dp" />
+
+            <Button
+                android:id="@+id/btn_disconnect"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="X"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#ffffff"
+                android:background="@drawable/btn_red_selector" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Tab Bar -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:layout_marginBottom="6dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/tab_remote"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:text="🎮 REMOTE"
+                android:textSize="11sp"
+                android:textColor="#ffffff"
+                android:background="@drawable/btn_accent_selector"
+                android:layout_marginRight="4dp" />
+
+            <Button
+                android:id="@+id/tab_cctv"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:text="📹 CCTV / CAM"
+                android:textSize="11sp"
+                android:textColor="#ffffff"
+                android:background="@drawable/btn_selector"
+                android:layout_marginRight="4dp" />
+
+            <Button
+                android:id="@+id/tab_files"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:text="📁 FILES"
+                android:textSize="11sp"
+                android:textColor="#ffffff"
+                android:background="@drawable/btn_selector"
+                android:layout_marginRight="4dp" />
+
+            <Button
+                android:id="@+id/tab_speaker"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:text="🔊 SPEAKER"
+                android:textSize="11sp"
+                android:textColor="#ffffff"
+                android:background="@drawable/btn_selector"
+                android:layout_marginRight="4dp" />
+
+            <Button
+                android:id="@+id/tab_tcpip"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:text="🔒 TCP/IP LOCK"
+                android:textSize="11sp"
+                android:textColor="#ffffff"
+                android:background="@drawable/btn_selector"
+                android:layout_marginRight="4dp" />
+
+            <Button
+                android:id="@+id/tab_sideload"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:text="⚡ SIDELOAD"
+                android:textSize="11sp"
+                android:textColor="#ffffff"
+                android:background="@drawable/btn_selector"
+                android:layout_marginRight="4dp" />
+
+            <Button
+                android:id="@+id/tab_network"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:text="🌐 NET &amp; ROUTER"
+                android:textSize="11sp"
+                android:textColor="#ffffff"
+                android:background="@drawable/btn_selector"
+                android:layout_marginRight="4dp" />
+
+            <Button
+                android:id="@+id/tab_shell"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:text="⚡ PRO TERMINAL"
+                android:textSize="11sp"
+                android:textColor="#ffffff"
+                android:background="@drawable/btn_selector" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Tab Content Container -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: REMOTE CONTROLLER                                        -->
+        <!-- =============================================================== -->
+        <ScrollView
+            android:id="@+id/view_tab_remote"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <!-- D-Pad Controller Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:background="@drawable/card_bg"
+                    android:padding="12dp"
+                    android:layout_marginBottom="8dp">
+
+                    <Button
+                        android:id="@+id/btn_up"
+                        android:layout_width="72dp"
+                        android:layout_height="48dp"
+                        android:text="▲ UP"
+                        android:textSize="12sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="6dp">
+
+                        <Button
+                            android:id="@+id/btn_left"
+                            android:layout_width="72dp"
+                            android:layout_height="48dp"
+                            android:text="◀ LEFT"
+                            android:textSize="12sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_selector" />
+
+                        <Button
+                            android:id="@+id/btn_center"
+                            android:layout_width="68dp"
+                            android:layout_height="52dp"
+                            android:layout_marginLeft="6dp"
+                            android:layout_marginRight="6dp"
+                            android:text="● OK"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="#000000"
+                            android:background="@drawable/dpad_center_bg" />
+
+                        <Button
+                            android:id="@+id/btn_right"
+                            android:layout_width="72dp"
+                            android:layout_height="48dp"
+                            android:text="▶ RIGHT"
+                            android:textSize="12sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_selector" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btn_down"
+                        android:layout_width="72dp"
+                        android:layout_height="48dp"
+                        android:text="▼ DOWN"
+                        android:textSize="12sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector" />
+                </LinearLayout>
+
+                <!-- Navigation Controls -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <Button
+                        android:id="@+id/btn_back"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:text="↩ BACK"
+                        android:textSize="11sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginRight="4dp" />
+
+                    <Button
+                        android:id="@+id/btn_home"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:text="🏠 HOME"
+                        android:textSize="11sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_accent_selector"
+                        android:layout_marginRight="4dp" />
+
+                    <Button
+                        android:id="@+id/btn_recents"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:text="☰ RECENTS"
+                        android:textSize="11sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector" />
+                </LinearLayout>
+
+                <!-- Mobile Touch Swipes -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="8dp"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📱 Mobile Touch Swipes"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/accent_blue"
+                        android:layout_marginBottom="4dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btn_swipe_up"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1"
+                            android:text="↑ Up"
+                            android:textSize="11sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_selector"
+                            android:layout_marginRight="4dp" />
+
+                        <Button
+                            android:id="@+id/btn_swipe_down"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1"
+                            android:text="↓ Down"
+                            android:textSize="11sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_selector"
+                            android:layout_marginRight="4dp" />
+
+                        <Button
+                            android:id="@+id/btn_swipe_left"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1"
+                            android:text="← Left"
+                            android:textSize="11sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_selector"
+                            android:layout_marginRight="4dp" />
+
+                        <Button
+                            android:id="@+id/btn_swipe_right"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1"
+                            android:text="→ Right"
+                            android:textSize="11sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_selector" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Text Injector -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <EditText
+                        android:id="@+id/et_send_text"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_weight="1"
+                        android:hint="Type text to inject into target..."
+                        android:textColorHint="@color/text_secondary"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        android:background="@drawable/edit_text_bg"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="8dp"
+                        android:singleLine="true" />
+
+                    <View android:layout_width="4dp" android:layout_height="1dp" />
+
+                    <Button
+                        android:id="@+id/btn_send_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="SEND"
+                        android:textSize="11sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_accent_selector" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: CAMERA & CCTV SURVEILLANCE                               -->
+        <!-- =============================================================== -->
+        <ScrollView
+            android:id="@+id/view_tab_cctv"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="10dp"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📹 Remote Camera Controls"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/accent_green"
+                        android:layout_marginBottom="8dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="6dp">
+
+                        <Button
+                            android:id="@+id/btn_cam_photo_mode"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:text="📸 Open Camera"
+                            android:textSize="11sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_selector"
+                            android:layout_marginRight="4dp" />
+
+                        <Button
+                            android:id="@+id/btn_cam_snap"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:text="⚡ Snap Photo"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:textColor="#000000"
+                            android:background="@drawable/btn_green_selector" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btn_cam_video_mode"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:text="🎥 Video Mode"
+                            android:textSize="11sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_selector"
+                            android:layout_marginRight="4dp" />
+
+                        <Button
+                            android:id="@+id/btn_record_live"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:text="🔴 Record Live (10s)"
+                            android:textSize="11sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_red_selector" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Live Stream Monitor Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="10dp"
+                    android:layout_marginBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="📡 Live CCTV Monitor"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/accent_blue" />
+
+                        <CheckBox
+                            android:id="@+id/cb_auto_cctv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Auto"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp" />
+
+                        <CheckBox
+                            android:id="@+id/cb_cctv_stealth"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🕶 Dark"
+                            android:textColor="@color/accent_orange"
+                            android:textSize="11sp"
+                            android:layout_marginLeft="4dp" />
+
+                        <Button
+                            android:id="@+id/btn_cctv_refresh"
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:text="🔄 Refresh"
+                            android:textSize="11sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_selector"
+                            android:layout_marginLeft="4dp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/iv_cctv_preview"
+                        android:layout_width="match_parent"
+                        android:layout_height="220dp"
+                        android:scaleType="fitCenter"
+                        android:background="#05070d"
+                        android:contentDescription="Live Monitor Feed" />
+
+                    <TextView
+                        android:id="@+id/tv_cctv_hint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Tap Refresh to capture live view from target device."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp"
+                        android:gravity="center"
+                        android:paddingTop="6dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: FILE MANAGER & PULL FILES                                -->
+        <!-- =============================================================== -->
+        <ScrollView
+            android:id="@+id/view_tab_files"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- 1-Click Pull Latest Photo -->
+                <Button
+                    android:id="@+id/btn_pull_latest_photo"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:text="📸 PULL LATEST PHOTO TO THIS PHONE"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#ffffff"
+                    android:background="@drawable/btn_accent_selector"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- Remote Path Navigation -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="6dp"
+                    android:layout_marginBottom="6dp">
+
+                    <EditText
+                        android:id="@+id/et_remote_path"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_weight="1"
+                        android:text="/sdcard/"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        android:background="@drawable/edit_text_bg"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="8dp"
+                        android:singleLine="true" />
+
+                    <Button
+                        android:id="@+id/btn_file_up"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="⬆ UP"
+                        android:textSize="11sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginLeft="4dp" />
+
+                    <Button
+                        android:id="@+id/btn_file_refresh"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="🔄 LIST"
+                        android:textSize="11sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginLeft="4dp" />
+                </LinearLayout>
+
+                <!-- Quick Folder Chips -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="6dp">
+
+                    <Button
+                        android:id="@+id/btn_chip_dcim"
+                        android:layout_width="0dp"
+                        android:layout_height="32dp"
+                        android:layout_weight="1"
+                        android:text="DCIM"
+                        android:textSize="10sp"
+                        android:textColor="@color/text_primary"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginRight="4dp" />
+
+                    <Button
+                        android:id="@+id/btn_chip_download"
+                        android:layout_width="0dp"
+                        android:layout_height="32dp"
+                        android:layout_weight="1"
+                        android:text="Downloads"
+                        android:textSize="10sp"
+                        android:textColor="@color/text_primary"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginRight="4dp" />
+
+                    <Button
+                        android:id="@+id/btn_chip_pictures"
+                        android:layout_width="0dp"
+                        android:layout_height="32dp"
+                        android:layout_weight="1"
+                        android:text="Pictures"
+                        android:textSize="10sp"
+                        android:textColor="@color/text_primary"
+                        android:background="@drawable/btn_selector" />
+                </LinearLayout>
+
+                <!-- File List View -->
+                <TextView
+                    android:id="@+id/tv_file_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:background="@drawable/edit_text_bg"
+                    android:padding="8dp"
+                    android:textColor="@color/accent_green"
+                    android:textSize="11sp"
+                    android:typeface="monospace"
+                    android:text="Tap 'LIST' to browse files on target device."
+                    android:layout_marginBottom="6dp" />
+
+                <!-- Download File Action -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="6dp"
+                    android:layout_marginBottom="6dp">
+
+                    <EditText
+                        android:id="@+id/et_pull_filename"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_weight="1"
+                        android:hint="File name to pull..."
+                        android:textColorHint="@color/text_secondary"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        android:background="@drawable/edit_text_bg"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="8dp"
+                        android:singleLine="true" />
+
+                    <Button
+                        android:id="@+id/btn_pull_file"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="📥 PULL"
+                        android:textSize="11sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_green_selector"
+                        android:layout_marginLeft="4dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_file_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- =============================================================== -->
+        <!-- TAB 4: SPEAKER & AUDIO EFFECTS                                  -->
+        <!-- =============================================================== -->
+        <ScrollView
+            android:id="@+id/view_tab_speaker"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Volume Booster Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="10dp"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔊 Speaker Volume &amp; Controls"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/accent_blue"
+                        android:layout_marginBottom="8dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btn_vol_max"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:text="🚀 BOOST 100% MAX"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:textColor="#000000"
+                            android:background="@drawable/btn_green_selector"
+                            android:layout_marginRight="6dp" />
+
+                        <Button
+                            android:id="@+id/btn_audio_stop"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:text="⏹ STOP AUDIO"
+                            android:textSize="11sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_red_selector" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Sound Triggers Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="10dp"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🚨 Play Specific Sound Effect"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/accent_amber"
+                        android:layout_marginBottom="8dp" />
+
+                    <Button
+                        android:id="@+id/btn_sound_siren"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:text="🚨 PLAY POLICE SIREN"
+                        android:textSize="12sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginBottom="6dp" />
+
+                    <Button
+                        android:id="@+id/btn_sound_alarm"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:text="⏰ PLAY LOUD ALARM BUZZER"
+                        android:textSize="12sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginBottom="6dp" />
+
+                    <Button
+                        android:id="@+id/btn_sound_beep"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:text="🔔 PLAY BEEP ALERT CHIME"
+                        android:textSize="12sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginBottom="6dp" />
+
+                    <Button
+                        android:id="@+id/btn_sound_ringtone"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:text="🎵 PLAY SYSTEM RINGTONE"
+                        android:textSize="12sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_accent_selector"
+                        android:layout_marginBottom="6dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_speaker_log"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:textColor="@color/accent_green"
+                    android:textSize="11sp"
+                    android:background="@drawable/edit_text_bg"
+                    android:text="Speaker ready." />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- =============================================================== -->
+        <!-- TAB 5: TCP/IP & SECURITY                                        -->
+        <!-- =============================================================== -->
+        <ScrollView
+            android:id="@+id/view_tab_tcpip"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="12dp"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="★ 1. Unlock Wireless TCP/IP"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/accent_green"
+                        android:layout_marginBottom="4dp" />
+
+                    <Button
+                        android:id="@+id/btn_unlock_tcpip"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:text="UNLOCK WIRELESS TCP/IP (PORT 5555)"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="#000000"
+                        android:background="@drawable/btn_green_selector"
+                        android:layout_marginBottom="12dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="★ 2. Lock Port &amp; Wireless Always ON"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/accent_blue"
+                        android:layout_marginBottom="4dp" />
+
+                    <Button
+                        android:id="@+id/btn_lock_port"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:text="LOCK PORT 5555"
+                        android:textSize="11sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginBottom="6dp" />
+
+                    <Button
+                        android:id="@+id/btn_lock_wireless_always"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:text="LOCK WIRELESS DEBUGGING ALWAYS ON"
+                        android:textSize="11sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginBottom="12dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="★ 3. Auto-Trust Client"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/accent_amber"
+                        android:layout_marginBottom="4dp" />
+
+                    <Button
+                        android:id="@+id/btn_auto_trust"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:text="AUTO-TRUST THIS CLIENT DEVICE"
+                        android:textSize="11sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_accent_selector" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_tcpip_log"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    android:background="@drawable/edit_text_bg"
+                    android:text="Ready to configure wireless TCP/IP." />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- =============================================================== -->
+        <!-- TAB 6: SIDELOAD HUB                                             -->
+        <!-- =============================================================== -->
+        <ScrollView
+            android:id="@+id/view_tab_sideload"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="12dp"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📦 Sideload Custom APK"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/accent_blue"
+                        android:layout_marginBottom="6dp" />
+
+                    <EditText
+                        android:id="@+id/et_apk_path"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:hint="Full path or URL to APK..."
+                        android:textColorHint="@color/text_secondary"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        android:background="@drawable/edit_text_bg"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="8dp"
+                        android:singleLine="true"
+                        android:layout_marginBottom="8dp" />
+
+                    <Button
+                        android:id="@+id/btn_install_apk"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:text="INSTALL APK ON TARGET"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="#000000"
+                        android:background="@drawable/btn_green_selector" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_sideload_log"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    android:background="@drawable/edit_text_bg"
+                    android:text="Sideload ready." />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- =============================================================== -->
+        <!-- TAB 7: NETWORK SCANNER & UNIVERSAL ROUTER MANAGER               -->
+        <!-- =============================================================== -->
+        <ScrollView
+            android:id="@+id/view_tab_network"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- CARD 1: NO-PASSWORD LOCAL WI-FI DEVICE SCANNER -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="12dp"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="🔍 Local Wi-Fi Device Discovery"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/accent_green" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Discovers all connected devices on local Wi-Fi without router password."
+                        android:textSize="11sp"
+                        android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="8dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
+
+                        <EditText
+                            android:id="@+id/et_scan_subnet"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:hint="Subnet (e.g. 192.168.1)"
+                            android:text="192.168.1"
+                            android:textColorHint="@color/text_secondary"
+                            android:textColor="@color/text_primary"
+                            android:textSize="12sp"
+                            android:background="@drawable/edit_text_bg"
+                            android:paddingLeft="8dp"
+                            android:paddingRight="8dp"
+                            android:singleLine="true" />
+
+                        <View android:layout_width="6dp" android:layout_height="1dp" />
+
+                        <Button
+                            android:id="@+id/btn_scan_wifi"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:text="⚡ SCAN WI-FI"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:textColor="#000000"
+                            android:background="@drawable/btn_green_selector" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_scan_results"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#070a12"
+                        android:padding="8dp"
+                        android:textColor="@color/accent_green"
+                        android:textSize="11sp"
+                        android:typeface="monospace"
+                        android:textIsSelectable="true"
+                        android:text="Ready to scan. Tap 'SCAN WI-FI' to find connected devices." />
+                </LinearLayout>
+
+                <!-- CARD 2: UNIVERSAL SUPER ROUTER WI-FI MANAGER -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="12dp"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="📡 Universal Super Router Wi-Fi Manager"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/accent_blue" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="OpenWrt / UBUS / Airtel / Nokia / GX Group / TP-Link / Sercomm / Jio"
+                        android:textSize="10sp"
+                        android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Router Credentials -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="6dp">
+
+                        <EditText
+                            android:id="@+id/et_router_ip"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:hint="Router IP"
+                            android:text="192.168.1.1"
+                            android:textColorHint="@color/text_secondary"
+                            android:textColor="@color/text_primary"
+                            android:textSize="11sp"
+                            android:background="@drawable/edit_text_bg"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:singleLine="true" />
+
+                        <View android:layout_width="4dp" android:layout_height="1dp" />
+
+                        <EditText
+                            android:id="@+id/et_router_user"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:hint="User"
+                            android:text="admin"
+                            android:textColorHint="@color/text_secondary"
+                            android:textColor="@color/text_primary"
+                            android:textSize="11sp"
+                            android:background="@drawable/edit_text_bg"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:singleLine="true" />
+
+                        <View android:layout_width="4dp" android:layout_height="1dp" />
+
+                        <EditText
+                            android:id="@+id/et_router_pass"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1.2"
+                            android:hint="Password"
+                            android:text="Darshil@123"
+                            android:textColorHint="@color/text_secondary"
+                            android:textColor="@color/text_primary"
+                            android:textSize="11sp"
+                            android:background="@drawable/edit_text_bg"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:inputType="textPassword"
+                            android:singleLine="true" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="8dp">
+
+                        <Button
+                            android:id="@+id/btn_router_login_fetch"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:text="🔓 LOGIN &amp; FETCH WI-FI"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_accent_selector"
+                            android:layout_marginRight="4dp" />
+
+                        <Button
+                            android:id="@+id/btn_router_reboot"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:text="🔄 REBOOT"
+                            android:textSize="11sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_red_selector" />
+                    </LinearLayout>
+
+                    <!-- Wi-Fi Details Card -->
+                    <TextView
+                        android:id="@+id/tv_router_wifi_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#070a12"
+                        android:padding="8dp"
+                        android:textColor="#00E5FF"
+                        android:textSize="11sp"
+                        android:typeface="monospace"
+                        android:textIsSelectable="true"
+                        android:text="Tap 'LOGIN &amp; FETCH WI-FI' to read SSIDs and passwords."
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Change Wi-Fi Card -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="✏️ Change Wi-Fi SSID &amp; Password"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/accent_orange"
+                        android:layout_marginBottom="4dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="6dp">
+
+                        <EditText
+                            android:id="@+id/et_new_wifi_ssid"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:hint="New Wi-Fi SSID"
+                            android:textColorHint="@color/text_secondary"
+                            android:textColor="@color/text_primary"
+                            android:textSize="11sp"
+                            android:background="@drawable/edit_text_bg"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:singleLine="true" />
+
+                        <View android:layout_width="4dp" android:layout_height="1dp" />
+
+                        <EditText
+                            android:id="@+id/et_new_wifi_pass"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:hint="New Password (min 8)"
+                            android:textColorHint="@color/text_secondary"
+                            android:textColor="@color/text_primary"
+                            android:textSize="11sp"
+                            android:background="@drawable/edit_text_bg"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:singleLine="true" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btn_router_save_wifi"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:text="💾 SAVE &amp; APPLY NEW WI-FI CREDENTIALS"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="#000000"
+                        android:background="@drawable/btn_green_selector" />
+                </LinearLayout>
+
+                <!-- CARD 3: ZERO-ADB REMOTE CONTROLS & FIREWALL CUT -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="12dp"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="⚡ Zero-ADB Device Control &amp; Firewall Drop"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/accent_orange" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Drop internet, wake TVs/PCs (WOL), launch YouTube &amp; probe open ports."
+                        android:textSize="10sp"
+                        android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Inputs -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="6dp">
+
+                        <EditText
+                            android:id="@+id/et_target_mac"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1.2"
+                            android:hint="Target MAC"
+                            android:textColorHint="@color/text_secondary"
+                            android:textColor="@color/text_primary"
+                            android:textSize="11sp"
+                            android:background="@drawable/edit_text_bg"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:singleLine="true" />
+
+                        <View android:layout_width="4dp" android:layout_height="1dp" />
+
+                        <EditText
+                            android:id="@+id/et_target_ip"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:hint="Target IP"
+                            android:textColorHint="@color/text_secondary"
+                            android:textColor="@color/text_primary"
+                            android:textSize="11sp"
+                            android:background="@drawable/edit_text_bg"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:singleLine="true" />
+                    </LinearLayout>
+
+                    <!-- Buttons Row 1: Cut & Restore Internet -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="6dp">
+
+                        <Button
+                            android:id="@+id/btn_cut_internet"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:text="🚫 CUT INTERNET"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_red_selector"
+                            android:layout_marginRight="4dp" />
+
+                        <Button
+                            android:id="@+id/btn_restore_internet"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:text="✅ RESTORE INTERNET"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:textColor="#000000"
+                            android:background="@drawable/btn_green_selector" />
+                    </LinearLayout>
+
+                    <!-- Buttons Row: VIP Speed Acceleration & Balance -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="6dp">
+
+                        <Button
+                            android:id="@+id/btn_vip_priority"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1.2"
+                            android:text="🚀 VIP SPEED (MAX)"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:textColor="#000000"
+                            android:background="@drawable/btn_orange_selector"
+                            android:layout_marginRight="4dp" />
+
+                        <Button
+                            android:id="@+id/btn_clear_vip"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_weight="1"
+                            android:text="⚖️ BALANCE SPEEDS"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_selector" />
+                    </LinearLayout>
+
+                    <!-- Buttons Row 2: WOL, Port Scan & TV Cast -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="6dp">
+
+                        <Button
+                            android:id="@+id/btn_wol"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1"
+                            android:text="⚡ WOL"
+                            android:textSize="10sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_accent_selector"
+                            android:layout_marginRight="4dp" />
+
+                        <Button
+                            android:id="@+id/btn_port_scan"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1.2"
+                            android:text="🔍 SCAN PORTS"
+                            android:textSize="10sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_selector"
+                            android:layout_marginRight="4dp" />
+
+                        <Button
+                            android:id="@+id/btn_tv_dial_cast"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1.1"
+                            android:text="📺 TV CAST"
+                            android:textSize="10sp"
+                            android:textColor="#ffffff"
+                            android:background="@drawable/btn_selector" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_device_action_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#070a12"
+                        android:padding="8dp"
+                        android:textColor="#00E676"
+                        android:textSize="11sp"
+                        android:typeface="monospace"
+                        android:textIsSelectable="true"
+                        android:text="Ready for zero-ADB &amp; firewall actions." />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- =============================================================== -->
+        <!-- TAB 8: PRO REAL DEVELOPER TERMINAL                              -->
+        <!-- =============================================================== -->
+        <LinearLayout
+            android:id="@+id/view_tab_shell"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Mode Selector & Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
+
+                <TextView
+                    android:id="@+id/tv_term_mode_label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="⚡ REMOTE ADB SHELL"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/accent_green" />
+
+                <Button
+                    android:id="@+id/btn_term_mode_toggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:text="SWITCH: LOCAL"
+                    android:textSize="10sp"
+                    android:textColor="#ffffff"
+                    android:background="@drawable/btn_selector"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp" />
+            </LinearLayout>
+
+            <!-- Quick Command Chips -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                android:layout_marginBottom="4dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/chip_cmd_ls"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:text="ls -la"
+                        android:textSize="10sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginRight="4dp" />
+
+                    <Button
+                        android:id="@+id/chip_cmd_top"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:text="top -n 1"
+                        android:textSize="10sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginRight="4dp" />
+
+                    <Button
+                        android:id="@+id/chip_cmd_ps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:text="ps -A"
+                        android:textSize="10sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginRight="4dp" />
+
+                    <Button
+                        android:id="@+id/chip_cmd_ip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:text="ip addr"
+                        android:textSize="10sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginRight="4dp" />
+
+                    <Button
+                        android:id="@+id/chip_cmd_getprop"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:text="getprop"
+                        android:textSize="10sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginRight="4dp" />
+
+                    <Button
+                        android:id="@+id/chip_cmd_df"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:text="df -h"
+                        android:textSize="10sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginRight="4dp" />
+
+                    <Button
+                        android:id="@+id/chip_cmd_pm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:text="pm list -3"
+                        android:textSize="10sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginRight="4dp" />
+
+                    <Button
+                        android:id="@+id/chip_cmd_battery"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:text="dumpsys battery"
+                        android:textSize="10sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector"
+                        android:layout_marginRight="4dp" />
+
+                    <Button
+                        android:id="@+id/chip_cmd_uname"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:text="uname -a"
+                        android:textSize="10sp"
+                        android:textColor="#ffffff"
+                        android:background="@drawable/btn_selector" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Command Input Line -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
+
+                <EditText
+                    android:id="@+id/et_shell_cmd"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1"
+                    android:hint="Enter command..."
+                    android:textColorHint="@color/text_secondary"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:background="@drawable/edit_text_bg"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp"
+                    android:singleLine="true" />
+
+                <View android:layout_width="3dp" android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btn_term_prev"
+                    android:layout_width="32dp"
+                    android:layout_height="38dp"
+                    android:text="▲"
+                    android:textSize="12sp"
+                    android:textColor="#ffffff"
+                    android:background="@drawable/btn_selector" />
+
+                <View android:layout_width="2dp" android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btn_term_next"
+                    android:layout_width="32dp"
+                    android:layout_height="38dp"
+                    android:text="▼"
+                    android:textSize="12sp"
+                    android:textColor="#ffffff"
+                    android:background="@drawable/btn_selector" />
+
+                <View android:layout_width="3dp" android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btn_shell_exec"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:text="RUN"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="#000000"
+                    android:background="@drawable/btn_green_selector" />
+
+                <View android:layout_width="3dp" android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btn_term_copy"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:text="📋"
+                    android:textSize="11sp"
+                    android:textColor="#ffffff"
+                    android:background="@drawable/btn_selector" />
+
+                <View android:layout_width="3dp" android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btn_shell_clear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:text="CLR"
+                    android:textSize="11sp"
+                    android:textColor="@color/text_primary"
+                    android:background="@drawable/btn_selector" />
+            </LinearLayout>
+
+            <!-- Real Monospace Terminal Screen -->
+            <ScrollView
+                android:id="@+id/sv_shell_output"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="#070a12"
+                android:fillViewport="true">
+
+                <TextView
+                    android:id="@+id/tv_shell_output"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="10dp"
+                    android:textColor="#00FF66"
+                    android:textSize="11sp"
+                    android:typeface="monospace"
+                    android:lineSpacingExtra="2dp"
+                    android:textIsSelectable="true"
+                    android:text="=== ADB COMMANDER PRO TERMINAL READY ===\n$ " />
+            </ScrollView>
+        </LinearLayout>
+
+    </FrameLayout>
+
+</LinearLayout>

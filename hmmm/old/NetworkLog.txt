@@ -1,0 +1,27 @@
+===========================================
+      NETWORK INFO - 01-08-2026  0:22:54.52
+===========================================
+   Default Gateway . . . . . . . . . : 
+   Default Gateway . . . . . . . . . : 192.168.1.1
+
+===========================================
+        SAVED WI-FI PASSWORDS
+===========================================
+Network: Lokesh's S23
+    Key Content            : 123123123
+-----------------------------------
+Network: dg_cabel_lokesh4G
+    Key Content            : Darshil@123
+-----------------------------------
+Network: dg_cabel_lokesh5G
+    Key Content            : Darshil@123
+-----------------------------------
+Network: OPPO F17 Pro
+    Key Content            : 123123123
+-----------------------------------
+Network: Darshil 5G
+    Key Content            : Dav132011
+-----------------------------------
+Network: POCO M2 Pro
+    Key Content            : 123123123
+-----------------------------------

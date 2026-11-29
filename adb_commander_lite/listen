@@ -1,0 +1,48 @@
+#!/data/data/com.termux/files/usr/bin/bash
+export PREFIX="/data/data/com.termux/files/usr"
+export HOME="/data/data/com.termux/files/home"
+export PATH="/data/data/com.termux/files/usr/bin:$PATH"
+export TMPDIR="/data/data/com.termux/files/usr/tmp"
+export SDL_VIDEODRIVER="dummy"
+unset PULSE_SERVER
+
+mkdir -p "$TMPDIR"
+
+# 1. Ensure ADB Daemon is running with correct TMPDIR
+adb start-server >/dev/null 2>&1
+
+# 2. Ensure PulseAudio Server is active
+if ! pulseaudio --check >/dev/null 2>&1; then
+    echo "[+] Starting PulseAudio sound server..."
+    pulseaudio --start --exit-idle-time=-1 >/dev/null 2>&1
+    for i in {1..15}; do
+        pulseaudio --check >/dev/null 2>&1 && break
+        sleep 0.1
+    done
+fi
+
+# 3. Resolve Target Device
+CONFIG_FILE="/data/data/com.termux/files/home/adb_commander_lite/config.json"
+DEFAULT_TARGET="192.168.1.103:5555"
+if [ -f "$CONFIG_FILE" ]; then
+    TV_IP=$(grep -o '"tv_ip": *"[^"]*"' "$CONFIG_FILE" 2>/dev/null | head -1 | cut -d'"' -f4)
+    TV_PORT=$(grep -o '"tv_port": *[0-9]*' "$CONFIG_FILE" 2>/dev/null | head -1 | grep -o '[0-9]*')
+    if [ -n "$TV_IP" ]; then
+        DEFAULT_TARGET="${TV_IP}:${TV_PORT:-5555}"
+    fi
+fi
+TARGET="${1:-$DEFAULT_TARGET}"
+
+if [[ "$TARGET" == *":"* ]]; then
+    adb connect "$TARGET" >/dev/null 2>&1
+fi
+
+echo "======================================================================"
+echo "🎙️  LIVE VOICE SURVEILLANCE ACTIVE"
+echo "Target Device: $TARGET"
+echo "Source: Target Microphone -> Phone Speaker (Audio Only, No Video)"
+echo "Streaming live audio with 40ms low latency."
+echo "Press Ctrl+C in this terminal anytime to stop listening."
+echo "======================================================================"
+
+exec scrcpy -s "$TARGET" --no-video --no-window --audio-source=mic --audio-buffer=40 --stay-awake "${@:2}"

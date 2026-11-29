@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ADB Commander Mobile</string>
+    <string name="title_remote">Remote</string>
+    <string name="title_tcpip">TCP/IP Lock</string>
+    <string name="title_sideload">Sideload</string>
+    <string name="title_scrap">Screen Scrap</string>
+    <string name="title_shell">Shell</string>
+</resources>

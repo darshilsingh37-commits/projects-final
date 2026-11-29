@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <!-- Outer hexagon/round shield -->
+    <path
+        android:fillColor="#1a1d2e"
+        android:pathData="M64,6 L118,36 L118,92 L64,122 L10,92 L10,36 Z" />
+    <path
+        android:strokeColor="#00b0ff"
+        android:strokeWidth="4"
+        android:pathData="M64,6 L118,36 L118,92 L64,122 L10,92 L10,36 Z" />
+    <!-- Remote Controller / Phone Icon -->
+    <path
+        android:strokeColor="#00e676"
+        android:strokeWidth="4"
+        android:fillColor="#0f111a"
+        android:pathData="M44,28 L84,28 A6,6 0 0,1 90,34 L90,94 A6,6 0 0,1 84,100 L44,100 A6,6 0 0,1 38,94 L38,34 A6,6 0 0,1 44,28 Z" />
+    <!-- D-Pad cross -->
+    <path
+        android:fillColor="#00b0ff"
+        android:pathData="M60,48 L68,48 L68,56 L76,56 L76,64 L68,64 L68,72 L60,72 L60,64 L52,64 L52,56 L60,56 Z" />
+    <!-- Action buttons -->
+    <path
+        android:fillColor="#ffab00"
+        android:pathData="M52,82 A4,4 0 1,1 52,82.01 M64,82 A4,4 0 1,1 64,82.01 M76,82 A4,4 0 1,1 76,82.01" />
+</vector>

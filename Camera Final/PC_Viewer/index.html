@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home CCTV Admin - 226462darshil</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #162032;
+    --border: #263449;
+    --accent: #0ea5e9;
+    --accent2: #8b5cf6;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --danger: #ef4444;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    padding: 16px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  h1 { margin: 0; font-size: 20px; color: #38bdf8; }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  input {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    outline: none;
+  }
+  input:focus { border-color: var(--accent); }
+  #inName { width: 150px; }
+  #inUrl { flex: 1; min-width: 220px; }
+  #inPin { width: 100px; }
+  button {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+    background: #334155;
+    transition: opacity 0.15s;
+  }
+  button:hover { opacity: 0.9; }
+  button:active { opacity: 0.75; }
+  .btn-primary { background: var(--accent); }
+  .btn-purple { background: var(--accent2); }
+  .btn-danger { background: var(--danger); }
+  .btn-ok { background: var(--ok); color: #052e16; }
+  .btn-warn { background: var(--warn); color: #1c1917; }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 12px 0 8px 0;
+  }
+  .dev-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .dev-chip {
+    background: var(--card);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 10px 12px;
+    min-width: 260px;
+    flex: 1;
+    max-width: 420px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .dev-info { font-size: 12px; line-height: 1.4; word-break: break-all; }
+  .dev-info b { font-size: 14px; color: #f8fafc; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 16px;
+  }
+  .cam-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cam-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .cam-title { font-size: 16px; font-weight: 700; color: #f8fafc; }
+  .cam-meta { font-size: 11px; color: var(--muted); margin-top: 2px; word-break: break-all; }
+  .pin-badge {
+    display: inline-block;
+    background: #1e293b;
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 11px;
+    margin-left: 6px;
+  }
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .pill {
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .pill.on { border-color: var(--ok); color: var(--ok); }
+  .pill.off { border-color: var(--danger); color: var(--danger); }
+
+  .vid-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vid-wrap img { max-width: 100%; max-height: 100%; transition: transform 0.2s; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ctrl-row button { flex: 1; min-width: 78px; }
+  .empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: #1e293b;
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: none;
+    z-index: 99;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Home CCTV Admin <span class="pin-badge">Code: 226462darshil</span></h1>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-purple" onclick="syncPhones()">Sync Network Devices</button>
+      <button onclick="scanAdb()">Auto-Detect USB/ADB</button>
+      <button onclick="loadCameras()">Refresh</button>
+    </div>
+  </header>
+
+  <div class="bar" style="border-color:#7c3aed;">
+    <input id="inSyncCode" type="text" style="flex:1;min-width:200px;" value="226462darshil" placeholder="Official Sync Code">
+    <button class="btn-purple" onclick="syncPhones()">Sync Connected Devices</button>
+  </div>
+
+  <div class="bar">
+    <input id="inName" type="text" placeholder="Camera Name">
+    <input id="inUrl" type="text" placeholder="Manual URL (optional, e.g. https://xxxx.loca.lt or http://192.168.1.74:8080)">
+    <input id="inPin" type="text" placeholder="4-digit PIN">
+    <button class="btn-primary" onclick="addCamera()">+ Add Manual</button>
+  </div>
+
+  <div class="section-title">Discovered Devices (Tap to Connect &amp; View)</div>
+  <div class="dev-list" id="devList"></div>
+
+  <div class="section-title">Active Connected Cameras &amp; Full Admin Controls</div>
+  <div class="grid" id="grid"></div>
+  <div class="toast" id="toast"></div>
+
+<script>
+const rotations = {};
+const audioPlayers = {};
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.style.display = 'block';
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => { t.style.display = 'none'; }, 2800);
+}
+
+async function loadCameras() {
+  const res = await fetch('/api/cameras');
+  const data = await res.json();
+  if (data.sync_code) {
+    document.getElementById('inSyncCode').value = data.sync_code;
+  }
+  renderDiscovered(data.discovered || []);
+  renderGrid(data.cameras || []);
+}
+
+function renderDiscovered(devs) {
+  const box = document.getElementById('devList');
+  box.innerHTML = '';
+  if (!devs || devs.length === 0) {
+    box.innerHTML = `<div style="color:var(--muted);font-size:13px;">No devices synced yet. Start <b>Home CCTV Cam</b> on any phone with code <b>226462darshil</b> and click <b>Sync Connected Devices</b>.</div>`;
+    return;
+  }
+  for (const d of devs) {
+    const el = document.createElement('div');
+    el.className = 'dev-chip';
+    el.innerHTML = `
+      <div class="dev-info">
+        <b>${esc(d.device)}</b> <span class="pin-badge">PIN: ${esc(d.pin)}</span><br>
+        WAN: ${esc(d.wan_url || 'Not active')}<br>
+        Local: ${esc(d.local_url || 'N/A')}
+      </div>
+      <button class="btn-ok" onclick="connectDiscovered('${escAttr(d.sync_key)}')">Connect</button>
+    `;
+    box.appendChild(el);
+  }
+}
+
+function renderGrid(cams) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  if (!cams || cams.length === 0) {
+    grid.innerHTML = `<div class="empty"><h3>No active camera connected</h3><p>Tap <b>Connect</b> on any discovered device above to open its live feed and admin controls.</p></div>`;
+    return;
+  }
+  for (const cam of cams) {
+    const card = document.createElement('div');
+    card.className = 'cam-card';
+    const urls = (cam.local_url && cam.wan_url)
+      ? `WAN: ${esc(cam.wan_url)} | Local: ${esc(cam.local_url)}`
+      : esc(cam.url);
+    card.innerHTML = `
+      <div class="cam-head">
+        <div>
+          <div class="cam-title">${esc(cam.name)} <span class="pin-badge">PIN: ${esc(cam.pin || 'None')}</span></div>
+          <div class="cam-meta">${urls}</div>
+        </div>
+        <button class="btn-danger" onclick="delCamera('${cam.id}')">Disconnect</button>
+      </div>
+      <div class="status-bar" id="st_${cam.id}">
+        <span class="pill">Loading permissions &amp; status...</span>
+      </div>
+      <div class="vid-wrap">
+        <img id="img_${cam.id}" src="/proxy/${cam.id}/video.mjpg?t=${Date.now()}" alt="Connecting...">
+      </div>
+      <div class="ctrl-row">
+        <button class="btn-ok" id="audbtn_${cam.id}" onclick="toggleLowLatencyAudio('${cam.id}')">Listen Live Mic (Fast)</button>
+        <button onclick="camApi('${cam.id}', '/api/switch')">Switch Cam</button>
+        <button onclick="camApi('${cam.id}', '/api/torch')">Flashlight</button>
+        <button onclick="rotateCam('${cam.id}')">Rotate 90&deg;</button>
+      </div>
+      <div class="ctrl-row">
+        <button class="btn-purple" onclick="camApi('${cam.id}', '/api/wan?enable=1')">Enable WAN</button>
+        <button class="btn-warn" onclick="camApi('${cam.id}', '/api/wan?enable=0')">Disable WAN</button>
+        <button onclick="camApi('${cam.id}', '/api/battery')">Allow Screen-Off</button>
+        <button onclick="fetchStatus('${cam.id}')">Check Perms</button>
+      </div>
+      <div class="ctrl-row">
+        <button onclick="camApi('${cam.id}', '/api/quality?q=low')">Low</button>
+        <button onclick="camApi('${cam.id}', '/api/quality?q=med')">Med</button>
+        <button onclick="camApi('${cam.id}', '/api/quality?q=high')">High 720p</button>
+        <button class="btn-primary" onclick="snapCam('${cam.id}')">Snapshot</button>
+        <button onclick="reloadFeed('${cam.id}')">Reconnect</button>
+      </div>
+    `;
+    grid.appendChild(card);
+    fetchStatus(cam.id);
+  }
+}
+
+async function fetchStatus(id) {
+  const bar = document.getElementById('st_' + id);
+  if (!bar) return;
+  try {
+    const r = await fetch(`/proxy/${id}/api/status`);
+    const s = await r.json();
+    bar.innerHTML = `
+      <span class="pill ${s.camera_perm ? 'on' : 'off'}">Cam: ${s.camera_perm ? 'OK' : 'NO'}</span>
+      <span class="pill ${s.mic_perm ? 'on' : 'off'}">Mic: ${s.mic_perm ? 'OK' : 'NO'}</span>
+      <span class="pill ${s.battery_unrestricted ? 'on' : 'off'}">Bg/Screen-Off: ${s.battery_unrestricted ? 'OK' : 'Restricted'}</span>
+      <span class="pill ${s.wan_enabled ? 'on' : ''}">WAN: ${s.wan_enabled ? 'ON' : 'OFF'}</span>
+      <span class="pill">Screen: ${s.screen_on ? 'ON' : 'OFF'}</span>
+      <span class="pill">Lens: ${esc(s.facing || '')}</span>
+    `;
+  } catch (e) {
+    bar.innerHTML = `<span class="pill off">Status unreachable</span>`;
+  }
+}
+
+// Ultra-low-latency Web Audio API PCM player (~60-120ms latency)
+async function toggleLowLatencyAudio(id) {
+  const btn = document.getElementById('audbtn_' + id);
+  if (audioPlayers[id]) {
+    audioPlayers[id].abort();
+    delete audioPlayers[id];
+    btn.innerText = 'Listen Live Mic (Fast)';
+    btn.className = 'btn-ok';
+    showToast('Mic stopped');
+    return;
+  }
+
+  const controller = new AbortController();
+  audioPlayers[id] = controller;
+  btn.innerText = 'Stop Mic (Live)';
+  btn.className = 'btn-danger';
+
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+    const resp = await fetch(`/proxy/${id}/audio.pcm?t=${Date.now()}`, { signal: controller.signal });
+    const reader = resp.body.getReader();
+    let nextTime = ctx.currentTime + 0.04;
+    let leftover = new Uint8Array(0);
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const combined = new Uint8Array(leftover.length + value.length);
+      combined.set(leftover);
+      combined.set(value, leftover.length);
+
+      const sampleCount = Math.floor(combined.length / 2);
+      const usedBytes = sampleCount * 2;
+      leftover = combined.slice(usedBytes);
+
+      if (sampleCount > 0) {
+        const audioBuf = ctx.createBuffer(1, sampleCount, 16000);
+        const channel = audioBuf.getChannelData(0);
+        const view = new DataView(combined.buffer, combined.byteOffset, usedBytes);
+        for (let i = 0; i < sampleCount; i++) {
+          channel[i] = view.getInt16(i * 2, true) / 32768.0;
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = audioBuf;
+        src.connect(ctx.destination);
+        if (nextTime < ctx.currentTime) nextTime = ctx.currentTime + 0.02;
+        if (nextTime - ctx.currentTime > 0.35) nextTime = ctx.currentTime + 0.03; // catch up if drifted
+        src.start(nextTime);
+        nextTime += audioBuf.duration;
+      }
+    }
+  } catch (e) {
+    if (e.name !== 'AbortError') showToast('Audio ended: ' + e.message);
+  } finally {
+    delete audioPlayers[id];
+    if (btn) {
+      btn.innerText = 'Listen Live Mic (Fast)';
+      btn.className = 'btn-ok';
+    }
+  }
+}
+
+async function connectDiscovered(syncKey) {
+  const r = await fetch('/api/connect_discovered', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ sync_key: syncKey })
+  });
+  const d = await r.json();
+  if (d.ok) {
+    showToast('Connected!');
+    loadCameras();
+  }
+}
+
+async function syncPhones() {
+  const code = document.getElementById('inSyncCode').value.trim() || '226462darshil';
+  showToast('Syncing devices for ' + code + '...');
+  const r = await fetch('/api/sync?code=' + encodeURIComponent(code));
+  const d = await r.json();
+  if (d.ok) {
+    showToast(`Found ${d.discovered.length} device(s)`);
+    renderDiscovered(d.discovered || []);
+    renderGrid(d.cameras || []);
+  } else {
+    showToast('Sync error: ' + (d.error || 'Failed'));
+  }
+}
+
+async function addCamera() {
+  const name = document.getElementById('inName').value.trim() || 'Phone Cam';
+  const url = document.getElementById('inUrl').value.trim();
+  const pin = document.getElementById('inPin').value.trim();
+  if (!url) { showToast('Enter camera URL'); return; }
+  const res = await fetch('/api/cameras', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, url, pin })
+  });
+  const data = await res.json();
+  if (data.ok) {
+    document.getElementById('inName').value = '';
+    document.getElementById('inUrl').value = '';
+    document.getElementById('inPin').value = '';
+    loadCameras();
+  }
+}
+
+async function delCamera(id) {
+  if (audioPlayers[id]) audioPlayers[id].abort();
+  await fetch('/api/cameras/delete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id })
+  });
+  loadCameras();
+}
+
+function rotateCam(id) {
+  rotations[id] = ((rotations[id] || 0) + 90) % 360;
+  document.getElementById('img_' + id).style.transform = `rotate(${rotations[id]}deg)`;
+}
+
+function reloadFeed(id) {
+  document.getElementById('img_' + id).src = `/proxy/${id}/video.mjpg?t=${Date.now()}`;
+  fetchStatus(id);
+}
+
+function snapCam(id) {
+  window.open(`/proxy/${id}/shot.jpg?t=${Date.now()}`, '_blank');
+  showToast('Snapshot saved to PC snapshots folder!');
+}
+
+async function camApi(id, path) {
+  try {
+    const r = await fetch(`/proxy/${id}${path}`);
+    const t = await r.text();
+    showToast(t);
+    setTimeout(() => fetchStatus(id), 400);
+  } catch (e) {
+    showToast('Command failed: ' + e);
+  }
+}
+
+async function scanAdb() {
+  showToast('Scanning ADB...');
+  const r = await fetch('/api/adb_scan');
+  const d = await r.json();
+  if (d.found && d.found.length > 0) {
+    document.getElementById('inUrl').value = d.found[0].url;
+    showToast('Found: ' + d.found[0].url);
+  } else {
+    showToast('No ADB device running HomeCctvCam');
+  }
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function escAttr(s) {
+  return String(s).replace(/'/g, "\\'");
+}
+
+loadCameras().then(() => syncPhones());
+</script>
+</body>
+</html>
